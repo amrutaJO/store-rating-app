@@ -1,61 +1,153 @@
 import { useState } from "react";
+
+import { useNavigate } from "react-router-dom";
+
 import api from "../api";
-import { useNavigate, Link } from "react-router-dom";
+
 
 export default function Signup() {
+
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    address: "",
-  });
+  const [name, setName] =
+    useState("");
+
+  const [email, setEmail] =
+    useState("");
+
+  const [address, setAddress] =
+    useState("");
+
+  const [password, setPassword] =
+    useState("");
+
 
   const signup = async () => {
+
     try {
-      await api.post("/auth/signup", form);
+
+      await api.post(
+        "/auth/signup",
+        {
+          name,
+          email,
+          address,
+          password,
+        }
+      );
+
       alert("Signup successful");
+
       navigate("/");
+
     } catch (err) {
-      alert("Signup failed");
+
+      console.log(err);
+
+      alert(
+        err.response?.data?.message ||
+        "Signup failed"
+      );
     }
   };
 
-  return (
-    <div style={{ padding: 20 }}>
-      <h2>Signup</h2>
+
+return (
+
+  <div
+    style={{
+      display: "flex",
+
+      justifyContent: "center",
+
+      alignItems: "center",
+
+      height: "100vh",
+    }}
+  >
+
+    <div className="card">
+
+      <h1>
+        Signup
+      </h1>
+
 
       <input
+        type="text"
+
         placeholder="Name"
-        onChange={(e) => setForm({ ...form, name: e.target.value })}
+
+        value={name}
+
+        onChange={(e) =>
+          setName(e.target.value)
+        }
       />
-      <br />
+
+      <br /><br />
+
 
       <input
+        type="email"
+
         placeholder="Email"
-        onChange={(e) => setForm({ ...form, email: e.target.value })}
+
+        value={email}
+
+        onChange={(e) =>
+          setEmail(e.target.value)
+        }
       />
-      <br />
+
+      <br /><br />
+
+
+      <input
+        type="text"
+
+        placeholder="Address"
+
+        value={address}
+
+        onChange={(e) =>
+          setAddress(e.target.value)
+        }
+      />
+
+      <br /><br />
+
 
       <input
         type="password"
+
         placeholder="Password"
-        onChange={(e) => setForm({ ...form, password: e.target.value })}
+
+        value={password}
+
+        onChange={(e) =>
+          setPassword(e.target.value)
+        }
       />
-      <br />
 
-      <input
-        placeholder="Address"
-        onChange={(e) => setForm({ ...form, address: e.target.value })}
-      />
-      <br />
+      <br /><br />
 
-      <button onClick={signup}>Signup</button>
 
-      <p>
-        Already have account? <Link to="/">Login</Link>
-      </p>
+      <button onClick={signup}>
+        Signup
+      </button>
+
+      <p></p>
+      <button onClick={() =>
+        navigate("/")
+      }
+    >
+      Go To Login
+    </button>
+
     </div>
-  );
+
+  </div>
+);
+
 }
